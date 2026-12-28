@@ -174,15 +174,14 @@ The numbers match the ones shown on the kit's **번호로 선택** (Pick by numb
 
 ## 5. How to download
 
-Get it from the GitHub repository: https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS
+Get it from a GitHub **Release** (a published, numbered version).
 
-1. Open the address above in a browser.
-2. Press the green **Code** button → **Download ZIP**. (Direct download: [main.zip](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/archive/refs/heads/main.zip))
-3. In Finder (the blue face icon), open **Downloads** and **double-click the ZIP once** to unpack it. (Your browser may unpack it for you.)
-4. Put the resulting `Dev_One-Click_Setting_Kit_MacOS-main` folder where you like, such as `Documents`, **as a whole folder**.
-5. Check that the folder contains all of `시작.command`, `터미널.command`, `kit.py`, `dashboard.html` and `menu.json`. **Moving a single file on its own will not work.**
+1. Press **[Download the latest version (Dev_One-Click_Setting_Kit_MacOS.zip)](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/releases/latest/download/Dev_One-Click_Setting_Kit_MacOS.zip)**. If the link does not work, open the [Release page](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/releases/latest) and press the file of the same name under **Assets**.
+2. In Finder (the blue face icon), open **Downloads** and **double-click the ZIP once** to unpack it. (Your browser may unpack it for you.)
+3. Put the resulting `Dev_One-Click_Setting_Kit_MacOS` folder where you like, such as `Documents`, **as a whole folder**.
+4. Check that the folder contains all of `시작.command`, `터미널.command`, `kit.py`, `dashboard.html` and `menu.json`. **Moving a single file on its own will not work.**
 
-If you know Git, you can use this instead of the ZIP.
+If you need the newest work that is not in a Release yet, use **Code → Download ZIP** on the repository (the folder name ends in `-main`) or `git clone` below.
 
 ```bash
 git clone https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS.git
@@ -729,7 +728,7 @@ zsh -n 시작.command && zsh -n 터미널.command && echo OK
 | `kit.py` parses as Python 3.9 | zsh execution of the `.command` files, real Homebrew installs, Gatekeeper warnings |
 | All 31 packages exist in Homebrew (`macdown` is disabled) | Behaviour of each installed tool |
 
-**Sharing:** there is nothing to build and no server to deploy to. **Code → Download ZIP** on the GitHub repository ([section 5](#5-how-to-download)) is the normal way to share it. If you make your own ZIP to hand over on a USB stick, make it **on a Mac** so the run permission is kept. From one level above the kit folder:
+**Sharing:** there is nothing to build and no server to deploy to. The ZIP attached to a GitHub **Release** ([section 5](#5-how-to-download)) is the normal way to share it. If you make your own ZIP to hand over on a USB stick, make it **on a Mac** so the run permission is kept. From one level above the kit folder:
 
 ```bash
 zip -r mac-dev-kit.zip "kit folder name" -x '*/.*'
@@ -755,15 +754,28 @@ gh pr merge --merge
 - Before uploading, check `git status` and `git diff --staged` for passwords, keys and personal information.
 - Making a repository public is hard to fully undo, because copies and search caches can remain.
 
+### Making a Release (CLI)
+
+Publish a new version after the change is merged into `main`. `v1.0.1` is an example; use the new number.
+
+```bash
+git switch main
+git pull --ff-only
+git archive --format=zip --prefix=Dev_One-Click_Setting_Kit_MacOS/ -o Dev_One-Click_Setting_Kit_MacOS.zip HEAD
+gh release create v1.0.1 Dev_One-Click_Setting_Kit_MacOS.zip --target main --title "v1.0.1" --generate-notes
+```
+
+`git archive` keeps the run permission of the `.command` files inside the ZIP. Do not rename the attached file: the download link in [section 5](#5-how-to-download) points to this name.
+
 **Changing it:** in `menu.json`, `actions` is `[group, button name, action]` and `packages` is the pick-by-number list. If you change them, update `명령목록.txt` and the READMEs too, and mark changed files as required by Apache 2.0.
 
 ---
 
 ## 20. Update notes
 
-Git history starts with the first GitHub publication on 2026-12-28. No earlier change history exists, and there is no version number or Release yet. Later changes are in the [commit history](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/commits/main).
+Git history starts with the first GitHub publication on 2026-12-28; no earlier change history exists. Published versions are under [Releases](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/releases) and every change is in the [commit history](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/commits/main).
 
-<details open><summary><b>2026-12-28 · First publication on GitHub</b></summary>
+<details open><summary><b>v1.0.0 · 2026-12-28 · First Release</b></summary>
 
 - Added the macOS program files (`kit.py`, `menu.json`, `dashboard.html`, `시작.command`, `터미널.command`). The code itself was not changed
 - Added `README.md`, `README.en.md` and 3 screen pictures in `docs/images/`
@@ -771,6 +783,7 @@ Git history starts with the first GitHub publication on 2026-12-28. No earlier c
 - Corrected `사용안내.txt` and `명령목록.txt`, which described features this kit does not have
 - Added `.gitattributes` (Mac line endings) and `.gitignore`, and recorded the run permission on the `.command` files
 - `LICENSE` is unchanged
+- Attached `Dev_One-Click_Setting_Kit_MacOS.zip` to the Release for download
 </details>
 
 <details><summary><b>Before that</b></summary>
