@@ -173,7 +173,7 @@ Mac에는 개발 도구를 설치해 주는 [Homebrew](https://brew.sh/)라는 �
 
 GitHub의 **Release**(버전을 붙여 내놓은 배포판)에서 받습니다.
 
-1. **[최신 판 내려받기 (Dev_One-Click_Setting_Kit_MacOS.zip)](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/releases/latest/download/Dev_One-Click_Setting_Kit_MacOS.zip)**를 누릅니다. 링크가 안 되면 [Release 페이지](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/releases/latest)의 **Assets** 아래에서 같은 이름의 파일을 누릅니다.
+1. [**최신 판 내려받기 (Dev_One-Click_Setting_Kit_MacOS.zip)**](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/releases/latest/download/Dev_One-Click_Setting_Kit_MacOS.zip)를 누릅니다. 링크가 안 되면 [Release 페이지](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/releases/latest)의 **Assets** 아래에서 같은 이름의 파일을 누릅니다.
 2. Finder(파란 얼굴 아이콘)의 **다운로드** 폴더에서 ZIP 파일을 **더블클릭해 한 번만** 풉니다. (브라우저가 자동으로 풀어 주기도 합니다)
 3. 생긴 `Dev_One-Click_Setting_Kit_MacOS` 폴더를 `문서(Documents)` 같은 원하는 곳에 **폴더째** 둡니다.
 4. 폴더 안에 `시작.command`, `터미널.command`, `kit.py`, `dashboard.html`, `menu.json`이 모두 있는지 확인합니다. **파일 하나만 옮기면 열리지 않습니다.**
