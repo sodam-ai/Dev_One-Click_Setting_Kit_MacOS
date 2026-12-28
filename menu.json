@@ -1,0 +1,125 @@
+{
+  "name": "Dev",
+  "cli": "",
+  "actions": [
+    [
+      "시작",
+      "설치 경로 점검",
+      "doctor"
+    ],
+    [
+      "설치",
+      "추천 설치",
+      "brew install git python@3.13 node@24 @visual-studio-code"
+    ],
+    [
+      "설치",
+      "AI 코딩",
+      "brew install git python@3.13 node@24 @visual-studio-code @claude-code"
+    ],
+    [
+      "설치",
+      "중급",
+      "brew install git python@3.13 node@24 @visual-studio-code @claude-code git-lfs gh powershell pnpm bun ollama"
+    ],
+    [
+      "설치",
+      "고급",
+      "brew install git python@3.13 node@24 @visual-studio-code @claude-code git-lfs gh powershell pnpm bun ollama @temurin@21 go rust @flutter railway stripe-cli"
+    ],
+    [
+      "설치",
+      "전체 과정",
+      "brew install git python@3.13 node@24 @visual-studio-code @claude-code git-lfs gh powershell pnpm bun ollama @temurin@21 go rust @flutter railway stripe-cli ruby php"
+    ],
+    [
+      "설치",
+      "번호로 선택",
+      "brew install *"
+    ],
+    [
+      "설치",
+      "모바일",
+      "brew install @android-studio @android-platform-tools @temurin@21 @flutter"
+    ],
+    [
+      "설치",
+      "웹",
+      "brew install git node@24 pnpm @visual-studio-code"
+    ],
+    [
+      "설치",
+      "데스크톱",
+      "brew install git cmake rust"
+    ],
+    [
+      "설치",
+      "데이터·서버",
+      "brew install python@3.13 postgresql@17 @docker-desktop"
+    ],
+    [
+      "설치",
+      "마크다운",
+      "brew install @macdown"
+    ],
+    [
+      "관리",
+      "버전 확인",
+      "versions"
+    ],
+    [
+      "관리",
+      "선택 업데이트",
+      "brew upgrade *"
+    ],
+    [
+      "관리",
+      "선택 제거",
+      "brew uninstall *"
+    ],
+    [
+      "관리",
+      "목록 전체 제거 · 항목별 승인",
+      "brew uninstall git python@3.13 node@24 @visual-studio-code @claude-code git-lfs gh powershell pnpm bun ollama @temurin@21 go rust @flutter railway stripe-cli ruby php @android-studio @android-platform-tools @docker-desktop postgresql@17 cmake @macdown python@3.12 ruby@3.3 @temurin@17 @temurin@11 python@3.14 ruby@3.4"
+    ],
+    [
+      "도움말",
+      "오류별 해결 방법",
+      "help-errors"
+    ]
+  ],
+  "packages": [
+    "git",
+    "python@3.13",
+    "node@24",
+    "@visual-studio-code",
+    "@claude-code",
+    "git-lfs",
+    "gh",
+    "powershell",
+    "pnpm",
+    "bun",
+    "ollama",
+    "@temurin@21",
+    "go",
+    "rust",
+    "@flutter",
+    "railway",
+    "stripe-cli",
+    "ruby",
+    "php",
+    "@android-studio",
+    "@android-platform-tools",
+    "@docker-desktop",
+    "postgresql@17",
+    "cmake",
+    "@macdown",
+    "python@3.12",
+    "ruby@3.3",
+    "@temurin@17",
+    "@temurin@11",
+    "python@3.14",
+    "ruby@3.4"
+  ],
+  "flow": "설치 경로 점검 → 추천 설치 → 버전 확인"
+}
