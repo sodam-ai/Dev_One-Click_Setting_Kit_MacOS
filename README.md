@@ -171,15 +171,14 @@ Mac에는 개발 도구를 설치해 주는 [Homebrew](https://brew.sh/)라는 �
 
 ## 5. 다운로드 방법
 
-GitHub 저장소에서 받습니다: https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS
+GitHub의 **Release**(버전을 붙여 내놓은 배포판)에서 받습니다.
 
-1. 위 주소를 브라우저로 엽니다.
-2. 초록색 **Code** 버튼 → **Download ZIP**을 누릅니다. (바로 받기: [main.zip](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/archive/refs/heads/main.zip))
-3. Finder(파란 얼굴 아이콘)의 **다운로드** 폴더에서 ZIP 파일을 **더블클릭해 한 번만** 풉니다. (브라우저가 자동으로 풀어 주기도 합니다)
-4. 생긴 `Dev_One-Click_Setting_Kit_MacOS-main` 폴더를 `문서(Documents)` 같은 원하는 곳에 **폴더째** 둡니다.
-5. 폴더 안에 `시작.command`, `터미널.command`, `kit.py`, `dashboard.html`, `menu.json`이 모두 있는지 확인합니다. **파일 하나만 옮기면 열리지 않습니다.**
+1. **[최신 판 내려받기 (Dev_One-Click_Setting_Kit_MacOS.zip)](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/releases/latest/download/Dev_One-Click_Setting_Kit_MacOS.zip)**를 누릅니다. 링크가 안 되면 [Release 페이지](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/releases/latest)의 **Assets** 아래에서 같은 이름의 파일을 누릅니다.
+2. Finder(파란 얼굴 아이콘)의 **다운로드** 폴더에서 ZIP 파일을 **더블클릭해 한 번만** 풉니다. (브라우저가 자동으로 풀어 주기도 합니다)
+3. 생긴 `Dev_One-Click_Setting_Kit_MacOS` 폴더를 `문서(Documents)` 같은 원하는 곳에 **폴더째** 둡니다.
+4. 폴더 안에 `시작.command`, `터미널.command`, `kit.py`, `dashboard.html`, `menu.json`이 모두 있는지 확인합니다. **파일 하나만 옮기면 열리지 않습니다.**
 
-Git에 익숙하면 ZIP 대신 아래처럼 받아도 됩니다.
+아직 Release에 담기지 않은 최신 작업 내용이 필요하면 저장소의 **Code → Download ZIP**(폴더 이름 끝에 `-main`이 붙음)이나 아래 `git clone`을 씁니다.
 
 ```bash
 git clone https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS.git
@@ -726,7 +725,7 @@ zsh -n 시작.command && zsh -n 터미널.command && echo OK
 | `kit.py`가 Python 3.9 문법으로 해석됨 | `.command` 파일의 zsh 실행, 실제 Homebrew 설치, Gatekeeper 경고 |
 | 31개 패키지가 Homebrew에 존재 (`macdown`은 설치 중지) | 설치된 각 도구의 동작 |
 
-**배포**: 빌드하거나 올릴 서버가 없습니다. GitHub 저장소의 **Code → Download ZIP**([5장](#5-다운로드-방법))이 기본 배포 방법입니다. USB 등으로 직접 전달할 ZIP을 만들 때는 실행 권한이 유지되도록 **Mac에서** 만드는 것을 권합니다. 키트 폴더의 한 단계 위에서:
+**배포**: 빌드하거나 올릴 서버가 없습니다. GitHub **Release**에 첨부한 ZIP([5장](#5-다운로드-방법))이 기본 배포 방법입니다. USB 등으로 직접 전달할 ZIP을 만들 때는 실행 권한이 유지되도록 **Mac에서** 만드는 것을 권합니다. 키트 폴더의 한 단계 위에서:
 
 ```bash
 zip -r mac-dev-kit.zip "키트 폴더 이름" -x '*/.*'
@@ -752,15 +751,28 @@ gh pr merge --merge
 - 올리기 전에 `git status`와 `git diff --staged`로 비밀번호·키·개인정보가 없는지 확인하세요.
 - 저장소를 공개로 바꾸면 복제본과 검색 캐시가 남을 수 있어 완전히 되돌리기 어렵습니다.
 
+### Release 만들기 (CLI)
+
+변경을 `main`에 병합한 뒤 새 버전을 냅니다. `v1.0.1`은 예시이니 새 번호로 바꿔 쓰세요.
+
+```bash
+git switch main
+git pull --ff-only
+git archive --format=zip --prefix=Dev_One-Click_Setting_Kit_MacOS/ -o Dev_One-Click_Setting_Kit_MacOS.zip HEAD
+gh release create v1.0.1 Dev_One-Click_Setting_Kit_MacOS.zip --target main --title "v1.0.1" --generate-notes
+```
+
+`git archive`는 `.command` 파일의 실행 권한을 ZIP에 그대로 담습니다. 첨부 파일 이름은 바꾸지 마세요. [5장](#5-다운로드-방법)의 내려받기 링크가 이 이름을 가리킵니다.
+
 **수정할 때**: `menu.json`의 `actions`는 `[분류, 버튼 이름, 동작]`, `packages`는 번호 선택 목록입니다. 바꾸면 `명령목록.txt`와 README도 함께 고치고, Apache 2.0에 따라 수정한 파일에 변경 사실을 표시하세요.
 
 ---
 
 ## 20. 업데이트 내용
 
-Git 기록은 2026-12-28 GitHub 첫 게시부터 있습니다. 그전의 변경 이력은 남아 있지 않고, 버전 번호와 Release는 아직 없습니다. 이후 변경은 [커밋 기록](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/commits/main)에서 볼 수 있습니다.
+Git 기록은 2026-12-28 GitHub 첫 게시부터 있고, 그전의 변경 이력은 남아 있지 않습니다. 배포판은 [Releases](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/releases), 자세한 변경은 [커밋 기록](https://github.com/sodam-ai/Dev_One-Click_Setting_Kit_MacOS/commits/main)에서 볼 수 있습니다.
 
-<details open><summary><b>2026-12-28 · GitHub 첫 게시</b></summary>
+<details open><summary><b>v1.0.0 · 2026-12-28 · 첫 Release</b></summary>
 
 - macOS 판 프로그램 파일(`kit.py`, `menu.json`, `dashboard.html`, `시작.command`, `터미널.command`) 등록. 코드 내용은 바꾸지 않음
 - `README.md`, `README.en.md`, `docs/images/` 화면 3장 추가
@@ -768,6 +780,7 @@ Git 기록은 2026-12-28 GitHub 첫 게시부터 있습니다. 그전의 변경 
 - `사용안내.txt`, `명령목록.txt`에서 이 키트에 없는 기능 설명을 바로잡음
 - `.gitattributes`(Mac용 줄바꿈), `.gitignore` 추가, `.command` 파일에 실행 권한 기록
 - `LICENSE`는 변경 없음
+- Release에 내려받기용 `Dev_One-Click_Setting_Kit_MacOS.zip` 첨부
 </details>
 
 <details><summary><b>그 이전</b></summary>
