@@ -1,0 +1,19 @@
+Dev_One-Click_Setting_Kit (macOS edition)
+Copyright 2026 SoDam AI Studio
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This kit does not include or redistribute third-party software. It only asks
+Homebrew, which you install yourself, to download and install packages from
+their official sources. Each installed program is governed by its own license
+and terms, which are not covered by this notice or by the Apache License,
+Version 2.0 of this kit.
+
+Product and company names (for example Apple, Mac, macOS, Homebrew, Git,
+GitHub, Python, Node.js, Visual Studio Code, Microsoft, PowerShell, Claude,
+Anthropic, Eclipse Temurin, Java, Android, Google, Flutter, Docker,
+PostgreSQL, Rust, Go, Ruby, PHP, Railway, Stripe, Ollama, MacDown) are
+trademarks of their respective owners. This kit is an independent tool with no
+affiliation with, or endorsement by, those owners.
+
+See THIRD_PARTY_NOTICES.md for the list of programs the kit can install.
