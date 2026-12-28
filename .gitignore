@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# 작업 도구가 만드는 임시 폴더
+.remember/
+.ruff_cache/
+__pycache__/
+*.pyc
+
+# 로컬 메모 (올리지 않음)
+CHECKPOINT.md
+AUDIT.log
+progress.txt
+tasks/
+
+# 비밀값과 로컬 설정
+.env
+.env.*
+*.pem
+*.key
+
+# 배포용 묶음
+*.zip
